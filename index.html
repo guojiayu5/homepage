@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
   <title>郭家钰 · 个人主页</title>
+  <!-- Google Fonts 改为「非阻塞」加载（2026-09-17）：
+       国内网络经常访问不到 fonts.googleapis.com，若作为阻塞式样式表，
+       浏览器会一直等它超时，首屏白白空着。下面用 media="print" 技巧
+       让它在后台加载，加载完自动切回 all；失败则由 css/style.css 里
+       已声明的 Georgia / "Times New Roman" 衬线字体兜底，功能不受影响。 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" />
+  </noscript>
+  <link rel="stylesheet" href="css/style.css?v=43" />
   <style>
     /* V3 反馈提交状态提示（局部样式，不影响站点其余部分） */
     .suggest-status { margin-top: 12px; font-size: 0.95rem; line-height: 1.6; min-height: 1.4em; }
@@ -31,21 +41,29 @@
     <!-- 主页：专辑封面式（名字 / 头像=唱片 / 简介 / 右栏索引栏） -->
     <section class="view active" id="view-home">
       <div class="home-cover">
-        <svg class="cover-eeg-defs" aria-hidden="true" focusable="false"><defs><path id="eegTrace1" fill="none" d="M0 229.5L50 231.3L148 218.1L174 219L220 224.9L230 217.6L244 183.5L250 176.7L256 184.8L270 221.6L280 230.6L302 230.1L374 218.9L412 218.8L502 233.9L554 254.7L568 251.7L602 227.5L624 219.5L658 219.4L736 231.3L774 231L864 215.2L882 208.7L912 192.9L924 190L940 194.1L978 222L1000 229.7L1024 229.6L1084 220L1114 218L1144 220.1L1200 229.5"/><path id="eegTrace2" fill="none" d="M0 420.4L90 407.1L106 401L134 384.9L148 381.5L164 386.9L194 409.6L210 418L232 424L268 428.6L338 428.5L448 413.5L492 410.1L538 411.5L606 419.6L612 418L618 412.7L634 378.8L640 373.5L646 380.4L664 421.2L672 427.4L682 429.4L744 428L870 411.3L926 410.7L952 413.4L972 418.3L988 425.8L1018 445.2L1034 449.5L1046 447.5L1088 432.7L1200 420.4"/><path id="eegTrace3" fill="none" d="M0 612.7L50 622.1L72 624L154 612.1L176 613.2L242 624L264 622.4L308 614.1L324 613.7L342 618.4L380 643.1L396 647L410 643.3L456 620L494 612.2L518 613.1L582 623.9L604 622.8L650 613.9L672 612L694 613.8L742 623L762 623.3L770 620.2L776 614.4L794 578.2L800 572.2L806 575.6L820 600.1L830 609.5L878 616.3L956 638.4L974 636.5L1010 619.9L1028 615.6L1104 624L1172 612.8L1200 612.7"/><path id="eegTrace4" fill="none" d="M0 308.5L106 292.5L158 292.1L192 296.9L220 303.7L238 311.9L266 330L280 334L294 330.4L324 312L342 304.6L378 296.6L414 291.8L464 292.7L562 308L608 307.9L672 297.6L690 292.5L698 284.5L714 249.4L720 243.4L726 248.8L742 282.2L750 289.4L846 306.3L898 308.6L978 299.2L1036 312L1078 301L1094 299.4L1162 308L1200 308.5"/><path id="eegTrace5" fill="none" d="M0 493.3L26 493.9L84 504.5L106 504.8L126 497.7L162 471.7L178 468.4L190 471.9L234 492.8L294 506.1L328 505.9L400 493.3L442 496.4L472 507.1L506 534.8L518 539.7L532 534.5L566 503.9L590 494.8L626 493.9L684 504.8L708 507L732 505.4L804 493.1L826 493.9L866 500L878 493.7L894 468.4L900 464.7L906 469.2L922 496.5L934 503.7L988 494.6L1012 493L1036 495.2L1090 505.7L1116 506.9L1200 493.3"/><path id="eegTrace6" fill="none" d="M0 694.1L84 684.4L136 682L178 683.8L266 693.6L292 694.5L314 690.5L350 676L364 674.4L406 686.4L424 688.9L522 682.2L588 685.2L612 691.8L648 714.2L664 718.3L718 699.8L788 695.3L892 683.7L954 682.4L1038 689.4L1048 685L1064 661.8L1070 658.2L1076 663.1L1092 689.6L1102 696L1144 697.9L1200 694.1"/></defs></svg>
+        <svg class="cover-eeg-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="eegSwL" gradientUnits="userSpaceOnUse" x1="-855.36" y1="0" x2="-39.36" y2="0"><stop offset="0" stop-color="var(--eeg-ink)" stop-opacity="var(--eeg-op)"/><stop offset="0.25" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="var(--eeg-sw)"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="1" stop-color="var(--eeg-ink)" stop-opacity="var(--eeg-op)"/><animate attributeName="x1" values="-855.36;1267.2" dur="13s" repeatCount="indefinite"/><animate attributeName="x2" values="-39.36;2083.2" dur="13s" repeatCount="indefinite"/></linearGradient><linearGradient id="eegSwR1" gradientUnits="userSpaceOnUse" x1="-855.36" y1="0" x2="-39.36" y2="0"><stop offset="0" stop-color="var(--eeg-ink)" stop-opacity="var(--eeg-op)"/><stop offset="0.25" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="var(--eeg-sw)"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="1" stop-color="var(--eeg-ink)" stop-opacity="var(--eeg-op)"/><animate attributeName="x1" values="-855.36;1267.2" dur="16s" begin="-5s" repeatCount="indefinite"/><animate attributeName="x2" values="-39.36;2083.2" dur="16s" begin="-5s" repeatCount="indefinite"/></linearGradient><linearGradient id="eegSwR2" gradientUnits="userSpaceOnUse" x1="-855.36" y1="0" x2="-39.36" y2="0"><stop offset="0" stop-color="var(--eeg-ink)" stop-opacity="calc(var(--eeg-op) * 0.78)"/><stop offset="0.25" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="var(--eeg-sw)"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="1" stop-color="var(--eeg-ink)" stop-opacity="calc(var(--eeg-op) * 0.78)"/><animate attributeName="x1" values="-855.36;1267.2" dur="16s" begin="-5s" repeatCount="indefinite"/><animate attributeName="x2" values="-39.36;2083.2" dur="16s" begin="-5s" repeatCount="indefinite"/></linearGradient><linearGradient id="eegSwR3" gradientUnits="userSpaceOnUse" x1="-855.36" y1="0" x2="-39.36" y2="0"><stop offset="0" stop-color="var(--eeg-ink)" stop-opacity="calc(var(--eeg-op) * 0.56)"/><stop offset="0.25" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="var(--eeg-sw)"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.28)"/><stop offset="1" stop-color="var(--eeg-ink)" stop-opacity="calc(var(--eeg-op) * 0.56)"/><animate attributeName="x1" values="-855.36;1267.2" dur="16s" begin="-5s" repeatCount="indefinite"/><animate attributeName="x2" values="-39.36;2083.2" dur="16s" begin="-5s" repeatCount="indefinite"/></linearGradient></defs></svg>
         <div class="cover-left">
-          <svg class="cover-eeg" viewBox="0 0 2400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="eeg-flow"><use class="eeg-t-2" href="#eegTrace1" xlink:href="#eegTrace1"/><use class="eeg-t-2" href="#eegTrace1" xlink:href="#eegTrace1" x="1200"/><use class="eeg-t-1" href="#eegTrace2" xlink:href="#eegTrace2"/><use class="eeg-t-1" href="#eegTrace2" xlink:href="#eegTrace2" x="1200"/><use class="eeg-t0" href="#eegTrace3" xlink:href="#eegTrace3"/><use class="eeg-t0" href="#eegTrace3" xlink:href="#eegTrace3" x="1200"/></g></svg>
+          <svg class="cover-eeg" viewBox="0 0 2400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="eeg-flow"><path class="eeg-t-2" fill="none" d="M0 229.5L50 231.3L148 218.1L174 219L220 224.9L230 217.6L244 183.5L250 176.7L256 184.8L270 221.6L280 230.6L302 230.1L374 218.9L412 218.8L502 233.9L554 254.7L568 251.7L602 227.5L624 219.5L658 219.4L736 231.3L774 231L864 215.2L882 208.7L912 192.9L924 190L940 194.1L978 222L1000 229.7L1024 229.6L1084 220L1114 218L1144 220.1L1200 229.5L1250 231.3L1348 218.1L1374 219L1420 224.9L1430 217.6L1444 183.5L1450 176.7L1456 184.8L1470 221.6L1480 230.6L1502 230.1L1574 218.9L1612 218.8L1702 233.9L1754 254.7L1768 251.7L1802 227.5L1824 219.5L1858 219.4L1936 231.3L1974 231L2064 215.2L2082 208.7L2112 192.9L2124 190L2140 194.1L2178 222L2200 229.7L2224 229.6L2284 220L2314 218L2344 220.1L2400 229.5"/><path class="eeg-t-1" fill="none" d="M0 420.4L90 407.1L106 401L134 384.9L148 381.5L164 386.9L194 409.6L210 418L232 424L268 428.6L338 428.5L448 413.5L492 410.1L538 411.5L606 419.6L612 418L618 412.7L634 378.8L640 373.5L646 380.4L664 421.2L672 427.4L682 429.4L744 428L870 411.3L926 410.7L952 413.4L972 418.3L988 425.8L1018 445.2L1034 449.5L1046 447.5L1088 432.7L1200 420.4L1290 407.1L1306 401L1334 384.9L1348 381.5L1364 386.9L1394 409.6L1410 418L1432 424L1468 428.6L1538 428.5L1648 413.5L1692 410.1L1738 411.5L1806 419.6L1812 418L1818 412.7L1834 378.8L1840 373.5L1846 380.4L1864 421.2L1872 427.4L1882 429.4L1944 428L2070 411.3L2126 410.7L2152 413.4L2172 418.3L2188 425.8L2218 445.2L2234 449.5L2246 447.5L2288 432.7L2400 420.4"/><path class="eeg-t0" fill="none" d="M0 612.7L50 622.1L72 624L154 612.1L176 613.2L242 624L264 622.4L308 614.1L324 613.7L342 618.4L380 643.1L396 647L410 643.3L456 620L494 612.2L518 613.1L582 623.9L604 622.8L650 613.9L672 612L694 613.8L742 623L762 623.3L770 620.2L776 614.4L794 578.2L800 572.2L806 575.6L820 600.1L830 609.5L878 616.3L956 638.4L974 636.5L1010 619.9L1028 615.6L1104 624L1172 612.8L1200 612.7L1250 622.1L1272 624L1354 612.1L1376 613.2L1442 624L1464 622.4L1508 614.1L1524 613.7L1542 618.4L1580 643.1L1596 647L1610 643.3L1656 620L1694 612.2L1718 613.1L1782 623.9L1804 622.8L1850 613.9L1872 612L1894 613.8L1942 623L1962 623.3L1970 620.2L1976 614.4L1994 578.2L2000 572.2L2006 575.6L2020 600.1L2030 609.5L2078 616.3L2156 638.4L2174 636.5L2210 619.9L2228 615.6L2304 624L2372 612.8L2400 612.7"/></g></svg>
           <div class="cover-head">
             <h1 class="cover-name" data-i18n="home.name">郭家钰</h1>
             <p class="cover-major" data-i18n="home.major"><span class="term">智能医学工程</span>|<span class="term">脑机接口</span>方向·本科在读</p>
           </div>
           <p class="cover-sub" data-i18n="home.sub">PERSONAL PORTFOLIO</p>
           <div class="cover-orb" aria-label="头像">
-            <span class="cover-avatar-emoji">🐱</span>
+            <img class="cover-avatar-img" src="images/avatar.png" alt="郭家钰的头像" />
           </div>
-          <p class="cover-intro" data-i18n="home.tagline">Decoding the Brain</p>
+          <div class="cover-tag">
+            <p class="cover-intro" data-i18n="home.tagline">Decoding the Brain</p>
+            <div class="motto-warp"><div class="cover-motto" id="coverMotto" role="dialog" aria-label="Motto">
+              <svg class="motto-wave" viewBox="0 0 640 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="mottoSw" gradientUnits="userSpaceOnUse" x1="-816" y1="0" x2="0" y2="0"><stop offset="0" stop-color="var(--eeg-ink)" stop-opacity="calc(var(--eeg-op) * 1.6)"/><stop offset="0.25" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.30)"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.60)"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="calc(var(--eeg-sw) * 0.30)"/><stop offset="1" stop-color="var(--eeg-ink)" stop-opacity="calc(var(--eeg-op) * 1.6)"/><animate attributeName="x1" values="-816;640" dur="7s" repeatCount="indefinite"/><animate attributeName="x2" values="0;1456" dur="7s" repeatCount="indefinite"/></linearGradient></defs><g class="mw-drift"><path class="motto-trace" fill="none" d="M0 60L20 75.3L40 88.3L60 97L80 100L100 97L120 88.3L140 75.3L160 60L180 44.7L200 31.7L220 23L240 20L260 23L280 31.7L300 44.7L320 60L340 75.3L360 88.3L380 97L400 100L420 97L440 88.3L460 75.3L480 60L500 44.7L520 31.7L540 23L560 20L580 23L600 31.7L620 44.7L640 60L660 75.3L680 88.3L700 97L720 100L740 97L760 88.3L780 75.3L800 60L820 44.7L840 31.7L860 23L880 20L900 23L920 31.7L940 44.7L960 60"/></g><g class="mw-drift2"><path class="motto-trace motto-trace-soft" fill="none" transform="translate(160 0)" d="M-320 60L-300 75.3L-280 88.3L-260 97L-240 100L-220 97L-200 88.3L-180 75.3L-160 60L-140 44.7L-120 31.7L-100 23L-80 20L-60 23L-40 31.7L-20 44.7L0 60L20 75.3L40 88.3L60 97L80 100L100 97L120 88.3L140 75.3L160 60L180 44.7L200 31.7L220 23L240 20L260 23L280 31.7L300 44.7L320 60L340 75.3L360 88.3L380 97L400 100L420 97L440 88.3L460 75.3L480 60L500 44.7L520 31.7L540 23L560 20L580 23L600 31.7L620 44.7L640 60L660 75.3L680 88.3L700 97L720 100L740 97L760 88.3L780 75.3L800 60L820 44.7L840 31.7L860 23L880 20L900 23L920 31.7L940 44.7L960 60"/></g></svg>
+              <span class="motto-shine" aria-hidden="true"></span>
+              <p class="motto-text">To decode the brain, to understand humanity.</p>
+              <svg class="motto-eeg" viewBox="0 0 720 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="mottoEeg" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="0" y2="0"><stop offset="0" stop-color="var(--me-ink)"/><stop offset="0.5" stop-color="var(--me-hi)"/><stop offset="1" stop-color="var(--me-ink)"/><animate attributeName="x1" values="-220;720" dur="6s" repeatCount="indefinite"/><animate attributeName="x2" values="0;940" dur="6s" repeatCount="indefinite"/></linearGradient></defs><path class="eeg-trace" fill="none" pathLength="720" d="M0 24H64L72 16L80 32L88 20L96 24H150L160 24L168 6L176 40L184 24H240L248 21Q256 12 264 21L272 24H330L340 24L348 4L356 42L364 24H430L438 18L446 30L454 22L462 24H530L540 24L548 8L556 38L564 24H620L628 20Q636 13 644 20L652 24H720" stroke-width="2.2"/></svg>
+            </div></div>
+          </div>
         </div>
         <div class="cover-right">
-          <svg class="cover-eeg" viewBox="0 0 2400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="eeg-flow"><use class="eeg-t1" href="#eegTrace4" xlink:href="#eegTrace4"/><use class="eeg-t1" href="#eegTrace4" xlink:href="#eegTrace4" x="1200"/><use class="eeg-t2" href="#eegTrace5" xlink:href="#eegTrace5"/><use class="eeg-t2" href="#eegTrace5" xlink:href="#eegTrace5" x="1200"/><use class="eeg-t3" href="#eegTrace6" xlink:href="#eegTrace6"/><use class="eeg-t3" href="#eegTrace6" xlink:href="#eegTrace6" x="1200"/></g></svg>
+          <svg class="cover-eeg" viewBox="0 0 2400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="eeg-flow"><path class="eeg-t1" fill="none" d="M0 308.5L106 292.5L158 292.1L192 296.9L220 303.7L238 311.9L266 330L280 334L294 330.4L324 312L342 304.6L378 296.6L414 291.8L464 292.7L562 308L608 307.9L672 297.6L690 292.5L698 284.5L714 249.4L720 243.4L726 248.8L742 282.2L750 289.4L846 306.3L898 308.6L978 299.2L1036 312L1078 301L1094 299.4L1162 308L1200 308.5L1306 292.5L1358 292.1L1392 296.9L1420 303.7L1438 311.9L1466 330L1480 334L1494 330.4L1524 312L1542 304.6L1578 296.6L1614 291.8L1664 292.7L1762 308L1808 307.9L1872 297.6L1890 292.5L1898 284.5L1914 249.4L1920 243.4L1926 248.8L1942 282.2L1950 289.4L2046 306.3L2098 308.6L2178 299.2L2236 312L2278 301L2294 299.4L2362 308L2400 308.5"/><path class="eeg-t2" fill="none" d="M0 493.3L26 493.9L84 504.5L106 504.8L126 497.7L162 471.7L178 468.4L190 471.9L234 492.8L294 506.1L328 505.9L400 493.3L442 496.4L472 507.1L506 534.8L518 539.7L532 534.5L566 503.9L590 494.8L626 493.9L684 504.8L708 507L732 505.4L804 493.1L826 493.9L866 500L878 493.7L894 468.4L900 464.7L906 469.2L922 496.5L934 503.7L988 494.6L1012 493L1036 495.2L1090 505.7L1116 506.9L1200 493.3L1226 493.9L1284 504.5L1306 504.8L1326 497.7L1362 471.7L1378 468.4L1390 471.9L1434 492.8L1494 506.1L1528 505.9L1600 493.3L1642 496.4L1672 507.1L1706 534.8L1718 539.7L1732 534.5L1766 503.9L1790 494.8L1826 493.9L1884 504.8L1908 507L1932 505.4L2004 493.1L2026 493.9L2066 500L2078 493.7L2094 468.4L2100 464.7L2106 469.2L2122 496.5L2134 503.7L2188 494.6L2212 493L2236 495.2L2290 505.7L2316 506.9L2400 493.3"/><path class="eeg-t3" fill="none" d="M0 694.1L84 684.4L136 682L178 683.8L266 693.6L292 694.5L314 690.5L350 676L364 674.4L406 686.4L424 688.9L522 682.2L588 685.2L612 691.8L648 714.2L664 718.3L718 699.8L788 695.3L892 683.7L954 682.4L1038 689.4L1048 685L1064 661.8L1070 658.2L1076 663.1L1092 689.6L1102 696L1144 697.9L1200 694.1L1284 684.4L1336 682L1378 683.8L1466 693.6L1492 694.5L1514 690.5L1550 676L1564 674.4L1606 686.4L1624 688.9L1722 682.2L1788 685.2L1812 691.8L1848 714.2L1864 718.3L1918 699.8L1988 695.3L2092 683.7L2154 682.4L2238 689.4L2248 685L2264 661.8L2270 658.2L2276 663.1L2292 689.6L2302 696L2344 697.9L2400 694.1"/></g></svg>
           <nav class="side-nav" aria-label="索引">
             <a href="#view-home" class="side-item active" style="--x:0px" data-target="view-home" data-i18n="nav.home">主页</a>
             <a href="#view-info" class="side-item" style="--x:34px" data-target="view-info" data-i18n="nav.info">个人信息</a>
@@ -63,12 +81,12 @@
     <!-- 个人信息 -->
     <section class="view" id="view-info">
       <section class="card">
-        <h2><span class="dot"></span><span data-i18n="info.title">个人信息 👤</span></h2>
+        <h2><span class="dot"></span><span data-i18n="info.title">个人信息</span><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></h2>
         <ul class="info-list">
           <li><span class="label" data-i18n="info.role">身份</span><span class="value" data-i18n="info.roleV">学生 · 大学新生</span></li>
           <li><span class="label" data-i18n="info.doing">正在做</span><span class="value" data-i18n="info.doingV">大一课程的学习</span></li>
           <li><span class="label" data-i18n="info.interest">兴趣</span><span class="value" data-i18n="info.interestV">音乐、乐器、猫</span></li>
-          <li><span class="label" data-i18n="info.trait">一个特点</span><span class="value" data-i18n="info.traitV">超级讨厌早起 😴</span></li>
+          <li><span class="label" data-i18n="info.trait">一个特点</span><span class="value"><span data-i18n="info.traitV">超级讨厌早起</span> <svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 18h18"/></svg></span></li>
           <li><span class="label" data-i18n="info.guest">主页访客</span><span class="value" data-i18n="info.guestV">同学、老师、亲人、访客</span></li>
         </ul>
         <div class="quote" data-i18n="info.quote">
@@ -81,9 +99,9 @@
     <section class="view" id="view-chat">
       <section class="card chatbox">
         <div class="chat-head">
-          <div class="mini-avatar">🤖</div>
+          <div class="mini-avatar"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div>
           <div class="who">
-            <strong data-i18n="chat.head">郭家钰的数字分身 🤖</strong>
+            <strong><span data-i18n="chat.head">郭家钰的数字分身</span> <svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></strong>
             <small data-i18n="chat.sub">我在线上，问问我吧</small>
           </div>
           <span class="online" data-i18n="chat.online">在线</span>
@@ -108,7 +126,7 @@
     <!-- 联系我 -->
     <section class="view" id="view-contact">
       <section class="card">
-        <h2><span class="dot"></span><span data-i18n="contact.title">联系我 📮</span></h2>
+        <h2><span class="dot"></span><span data-i18n="contact.title">联系我</span><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg></h2>
         <div class="contact-list">
           <div class="contact-item">
             <span class="c-label" data-i18n="contact.tju">邮箱 · tju</span>
@@ -129,12 +147,12 @@
     <!-- 项目展示 -->
     <section class="view" id="view-projects">
       <section class="card">
-        <h2><span class="dot"></span><span data-i18n="projects.title">项目展示 🚀</span></h2>
+        <h2><span class="dot"></span><span data-i18n="projects.title">项目展示</span><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2"/><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20"/></svg></h2>
         <div class="project-list">
 
           <details class="project-item" open>
             <summary>
-              <span class="p-icon">📖</span>
+              <span class="p-icon"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
               <span class="p-main">
                 <span class="p-title" data-i18n="projects.p1Title">我的学业进度</span>
                 <span class="p-sub" data-i18n="projects.p1Sub">课程学习走到哪一步</span>
@@ -145,16 +163,16 @@
             <div class="p-detail">
               <p data-i18n="projects.p1Detail">目前处于「大一上 · 进行中 ing」阶段，正按课程节奏推进。</p>
               <ul>
-                <li data-i18n="projects.p1Li1">✅ 大一上 — 进行中（当前）</li>
-                <li data-i18n="projects.p1Li2">⏳ 大一寒假 — 未开始</li>
-                <li data-i18n="projects.p1Li3">⏳ 大一下 — 未开始</li>
+                <li data-i18n="projects.p1Li1">大一上 — 进行中（当前）</li>
+                <li data-i18n="projects.p1Li2">大一寒假 — 未开始</li>
+                <li data-i18n="projects.p1Li3">大一下 — 未开始</li>
               </ul>
             </div>
           </details>
 
           <details class="project-item">
             <summary>
-              <span class="p-icon">🔬</span>
+              <span class="p-icon"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
               <span class="p-main">
                 <span class="p-title" data-i18n="projects.p2Title">学习项目与实践</span>
                 <span class="p-sub" data-i18n="projects.p2Sub">课程实践与自学进展</span>
@@ -169,7 +187,7 @@
 
           <details class="project-item">
             <summary>
-              <span class="p-icon">🏆</span>
+              <span class="p-icon"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
               <span class="p-main">
                 <span class="p-title" data-i18n="projects.p3Title">我的学习成果</span>
                 <span class="p-sub" data-i18n="projects.p3Sub">成绩、证书与作品</span>
@@ -189,7 +207,7 @@
     <!-- 给我的建议和留言 -->
     <section class="view" id="view-suggest">
       <section class="card">
-        <h2><span class="dot"></span><span data-i18n="suggest.title">给我的建议和留言 💬</span></h2>
+        <h2><span class="dot"></span><span data-i18n="suggest.title">给我的建议和留言</span><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg></h2>
         <p class="suggest-tip" data-i18n="suggest.tip">告诉我你的身份和想给的建议方向，再写几句话～</p>
 
         <form class="suggest-form" id="suggestForm">
@@ -210,12 +228,15 @@
               <option value="其他" data-i18n="dir.other">其他</option>
             </select>
           </label>
+          <label class="field-full"><span data-i18n="suggest.nameLabel">昵称（选填）</span>
+            <input id="sName" type="text" maxlength="30" placeholder="怎么称呼你（可留空）" data-i18n-placeholder="suggest.namePh" />
+          </label>
           <span class="field-full"><span data-i18n="suggest.msgLabel">留言内容</span>
             <textarea id="sText" placeholder="写几句想对我说的话、给我的建议…" required data-i18n-placeholder="suggest.msgPh"></textarea>
           </span>
           <span class="actions">
             <button type="submit" data-i18n="suggest.submit">提交留言</button>
-            <span class="form-note" data-i18n="suggest.note">🔒 反馈不会公开，只有我能看到</span>
+            <span class="form-note"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg> <span data-i18n="suggest.note">反馈不会公开，只有我能看到</span></span>
           </span>
         </form>
 
@@ -227,11 +248,11 @@
     <!-- 教育背景 -->
     <section class="view" id="view-education">
       <section class="card">
-        <h2><span class="dot"></span><span data-i18n="edu.title">教育背景</span></h2>
+        <h2><span class="dot"></span><span data-i18n="edu.title">教育背景</span><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></h2>
         <div class="edu-list">
 
           <div class="edu-item">
-            <div class="edu-icon">🎓</div>
+            <div class="edu-icon"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
             <div class="edu-body">
               <span class="edu-school" data-i18n="edu.school1">天津大学香港理工大学深圳未来技术学院</span>
               <span class="edu-major" data-i18n="edu.major1">大一(在读)</span>
@@ -264,11 +285,11 @@
     <!-- 实习经历 -->
     <section class="view" id="view-intern">
       <section class="card">
-        <h2><span class="dot"></span><span data-i18n="intern.title">实习经历</span></h2>
+        <h2><span class="dot"></span><span data-i18n="intern.title">实习经历</span><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></h2>
         <div class="intern-list">
 
           <div class="intern-item">
-            <div class="intern-icon">💼</div>
+            <div class="intern-icon"><svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
             <div class="intern-main">
               <span class="intern-role" data-i18n="intern.role1">暂无实习经历</span>
               <span class="intern-org" data-i18n="intern.org1">大一阶段,尚未参加实习</span>
@@ -294,9 +315,11 @@
     </div>
     <button id="pagerHome" class="pager-home" type="button" aria-label="返回主页">主页</button>
   </div>
-  <!-- V3：Supabase 官方客户端（必须在 main.js 之前加载） -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js"></script>
+  <!-- V3：Supabase 官方客户端（必须在 main.js 之前加载）
+       本地化托管 v2.116.0，不再依赖境外 CDN：国内网络下 CDN 常被拦截，
+       会导致 window.supabase 加载失败、留言无法提交。 -->
+  <script src="js/supabase-js.js?v=19"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>
 
