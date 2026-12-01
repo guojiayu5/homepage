@@ -17,7 +17,7 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" />
   </noscript>
-  <link rel="stylesheet" href="css/style.css?v=43" />
+  <link rel="stylesheet" href="css/style.css?v=44" />
   <style>
     /* V3 反馈提交状态提示（局部样式，不影响站点其余部分） */
     .suggest-status { margin-top: 12px; font-size: 0.95rem; line-height: 1.6; min-height: 1.4em; }
@@ -104,7 +104,7 @@
             <strong><span data-i18n="chat.head">郭家钰的数字分身</span> <svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></strong>
             <small data-i18n="chat.sub">我在线上，问问我吧</small>
           </div>
-          <span class="online" data-i18n="chat.online">在线</span>
+          <span class="online off" id="chatBadge" data-state="unknown">在线</span>
         </div>
 
         <div class="messages" id="messages"></div>
@@ -120,6 +120,7 @@
           <input id="input" type="text" placeholder="向数字分身提问…" autocomplete="off" data-i18n-placeholder="chat.ph" />
           <button id="send" data-i18n="chat.send">发送</button>
         </div>
+        <p class="chat-note" data-i18n="chat.note">回答由 AI 生成，仅基于公开资料整理</p>
       </section>
     </section>
 
@@ -319,7 +320,7 @@
        本地化托管 v2.116.0，不再依赖境外 CDN：国内网络下 CDN 常被拦截，
        会导致 window.supabase 加载失败、留言无法提交。 -->
   <script src="js/supabase-js.js?v=19"></script>
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=22"></script>
 </body>
 </html>
 

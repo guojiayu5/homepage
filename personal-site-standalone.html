@@ -1509,6 +1509,12 @@
 
     }
 
+    .chat-head .online.off { color: var(--muted); }
+
+    .chat-head .online.off::before { background: var(--muted); }
+
+    .chat-note { margin: 8px 2px 0; font-size: 0.78rem; color: var(--muted); opacity: 0.85; }
+
     .messages {
 
       flex: 1;
@@ -2369,7 +2375,7 @@ html::after  { right: 16px; }
             <strong><span data-i18n="chat.head">郭家钰的数字分身</span> <svg class="lu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></strong>
             <small data-i18n="chat.sub">我在线上，问问我吧</small>
           </div>
-          <span class="online" data-i18n="chat.online">在线</span>
+          <span class="online off" id="chatBadge" data-state="unknown">在线</span>
         </div>
 
         <div class="messages" id="messages"></div>
@@ -2385,6 +2391,7 @@ html::after  { right: 16px; }
           <input id="input" type="text" placeholder="向数字分身提问…" autocomplete="off" data-i18n-placeholder="chat.ph" />
           <button id="send" data-i18n="chat.send">发送</button>
         </div>
+        <p class="chat-note" data-i18n="chat.note">回答由 AI 生成，仅基于公开资料整理</p>
       </section>
     </section>
 
@@ -2629,6 +2636,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       console.warn("[反馈后台] 尚未配置，或 supabase-js 未加载，反馈提交功能当前不可用。请检查 js/main.js 顶部的 SUPABASE_URL / SUPABASE_KEY。");
     }
 
+    // ============================================================
+    //  数字分身 · 后端地址（部署后填写；留空 = 未配置，聊天区会如实提示）
+    //  后端部署说明见 server/README.md
+    //  【绝对不要】把模型 API Key 写在这里或任何前端文件里——Key 只放服务端环境变量
+    // ============================================================
+    const CHAT_API_URL = "";
+    // 本地联调：可用 ?api=http://127.0.0.1:8787 临时指定后端
+    const CHAT_ENDPOINT = (function () {
+      try {
+        const q = new URLSearchParams(location.search).get("api");
+        if (q) return q.replace(/\/+$/, "");
+      } catch (e) {}
+      return CHAT_API_URL.replace(/\/+$/, "");
+    })();
+
     // 自动识别访客设备（电脑 / 手机 / 平板），访客不必多填一项
     function detectDevice() {
       const ua = navigator.userAgent || "";
@@ -2680,7 +2702,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         "info.trait": "一个特点", "info.traitV": "超级讨厌早起",
         "info.guest": "主页访客", "info.guestV": "同学、老师、亲人、访客",
         "info.quote": "“正在学习大学课程的大一新生，重点在把课程学好，平常也喜欢音乐、猫和乐器。”",
-        "chat.head": "郭家钰的数字分身", "chat.sub": "我在线上，问问我吧", "chat.online": "在线",
+        "chat.head": "郭家钰的数字分身", "chat.sub": "问我关于我的事", "chat.online": "在线",
+        "chat.badgeOff": "未配置", "chat.badgeDown": "离线",
+        "chat.offline": "数字分身服务暂未配置，暂时还不能回答问题。等站主在服务端完成模型 API 配置后再来问我吧～",
+        "chat.error": "网络好像出了点问题，请稍后再试。",
+        "chat.note": "回答由 AI 生成，仅基于公开资料整理",
         "chat.suggest1": "你是谁？", "chat.suggest2": "你在干什么？",
         "chat.suggest3": "你关心的方向有什么？", "chat.suggest4": "你有什么兴趣爱好？",
         "chat.ph": "向数字分身提问…", "chat.send": "发送", "chat.welcome": "你好呀，我是郭家钰的数字分身 " + IC("handshake") + " 想知道我在做什么、关心什么，或者就当聊聊天，都可以直接问我～",
@@ -2732,7 +2758,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         "info.trait": "A trait", "info.traitV": "Really hates early mornings",
         "info.guest": "Visitors", "info.guestV": "Classmates, teachers, family, visitors",
         "info.quote": "“A freshman studying university courses — focus on doing well, while also loving music, cats and instruments.”",
-        "chat.head": "Jiayu Guo's Digital Me", "chat.sub": "I'm online, ask me anything", "chat.online": "Online",
+        "chat.head": "Jiayu Guo's Digital Me", "chat.sub": "Ask me about myself", "chat.online": "Online",
+        "chat.badgeOff": "Not configured", "chat.badgeDown": "Offline",
+        "chat.offline": "The digital-me service isn't configured yet, so I can't answer questions right now. The site owner needs to set up the model API on the server first～",
+        "chat.error": "Something went wrong with the network. Please try again later.",
+        "chat.note": "Answers are AI-generated, based only on public information",
         "chat.suggest1": "Who are you?", "chat.suggest2": "What are you doing?",
         "chat.suggest3": "What do you care about?", "chat.suggest4": "What are your hobbies?",
         "chat.ph": "Ask the digital me…", "chat.send": "Send", "chat.welcome": "Hi, I'm Jiayu Guo's digital me " + IC("handshake") + " Ask what I'm doing, what I care about, or just chat with me～",
@@ -2795,6 +2825,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       // 欢迎语 & 空态动态部分
       const w = document.querySelector(".msg.bot.welcome");
       if (w) w.innerHTML = t("chat.welcome");   // 欢迎语内含 SVG 图标，须按 HTML 渲染
+      refreshBadge();   // 聊天状态徽标文字跟随语言
       // 反馈提交状态提示（跟随语言切换）
       const st = document.getElementById("suggestStatus");
       if (st && st.dataset.i18nKey) st.innerHTML = t(st.dataset.i18nKey);   // 状态提示里含 SVG 图标
@@ -2912,34 +2943,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       });
     })();
 
-    // ---- 数字分身知识库 ----
-    const knowledge = [
-      { keys: ["你是谁", "你是谁？", "介绍", "identity", "name", "名字", "who are you"],
-        reply: "我是郭家钰的数字分身呀 " + IC("smile") + " 本尊是一名正在学习大学课程的大一新生，你可以把我想成在线版的郭家钰。",
-        en: "I'm Jiayu Guo's digital me " + IC("smile") + " The real me is a freshman studying university courses — think of me as an online version of Jiayu." },
-      { keys: ["干什么", "做什么", "最近", "忙", "doing", "学习", "课程", "what are you doing"],
-        reply: "我现在主要在做一件事：把大一课程学好 " + IC("book-open") + " 正是课程学习最需要专注的时候呢。",
-        en: "Right now I'm mainly doing one thing: getting my freshman courses done " + IC("book-open") + " It's the time I need to focus most." },
-      { keys: ["关心", "方向", "擅长", "兴趣", "focus", "科目", "care about"],
-        reply: "我比较关心的方向是课程学习本身，平时也挺喜欢音乐、乐器和猫 " + IC("music") + IC("cat") + " 学习和爱好都会兼顾。",
-        en: "I care most about my course studies, and I also love music, instruments and cats " + IC("music") + IC("cat") + " I balance study and hobbies." },
-      { keys: ["兴趣", "爱好", "音乐", "乐器", "猫", "hobby"],
-        reply: "我的兴趣有：音乐、乐器和猫 " + IC("guitar") + IC("cat") + " 有空的时候就会沉浸在音乐里，或者撸撸猫。",
-        en: "My hobbies: music, instruments and cats " + IC("guitar") + IC("cat") + " I get lost in music or pet a cat in my free time." },
-      { keys: ["特点", "记忆点", "早起", "起床", "性格", "trait"],
-        reply: "我有个挺明显的记忆点——超级讨厌早起 " + IC("bed-single") + " 早上能多赖一会儿是一会儿。",
-        en: "A memorable trait: I really hate early mornings " + IC("bed-single") + " I'll stay in bed a bit longer whenever I can." },
-      { keys: ["你好", "hi", "hello", "在吗", "hey"],
-        reply: "你好呀 " + IC("handshake") + " 我是郭家钰的数字分身，有什么想问的都可以问我哦。",
-        en: "Hi there " + IC("handshake") + " I'm Jiayu Guo's digital me, feel free to ask me anything." },
-      { keys: ["会什么", "能力", "帮", "笔记", "学习建议", "help"],
-        reply: "我现在主要是陪你聊天、介绍我自己。关于大一课程学习，我可以说说我是怎么安排和专注学习的。",
-        en: "I mainly chat with you and introduce myself. For freshman course study, I can share how I plan and focus." },
-      { keys: ["谢谢", "感谢", "thanks"],
-        reply: "不客气～ 有需要随时来问我 " + IC("smile"),
-        en: "You're welcome～ Happy to help anytime " + IC("smile") }
-    ];
-    function fallbackReply() { return t("message.fallback"); }
+    // ---- 数字分身：真实模型调用（经后端代理，API Key 只在服务端）----
+    // 徽标状态：unknown(离线) / on(在线) / off(未配置)；文字跟随语言切换
+    function refreshBadge() {
+      const b = document.getElementById("chatBadge");
+      if (!b) return;
+      const st = b.dataset.state || "unknown";
+      b.classList.toggle("off", st !== "on");
+      b.textContent = st === "on" ? t("chat.online") : (st === "off" ? t("chat.badgeOff") : t("chat.badgeDown"));
+    }
+    function setChatState(st) {
+      const b = document.getElementById("chatBadge");
+      if (b) b.dataset.state = st;
+      refreshBadge();
+    }
 
     // ---- 聊天逻辑 ----
     const messages = document.getElementById("messages");
@@ -2947,7 +2964,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     const send = document.getElementById("send");
     const suggest = document.getElementById("suggest");
 
-    // asHtml 只给机器人固定文案用（要内嵌 SVG 图标）；用户输入一律 textContent，避免 XSS
+    const chatHistory = [];   // {role, content}，仅保留最近 12 条
+    let chatBusy = false;
+
+    // asHtml 只给机器人固定文案用（要内嵌 SVG 图标）；用户输入与模型文本一律 textContent，避免 XSS
     function addMsg(text, who, typing, asHtml) {
       const div = document.createElement("div");
       div.className = "msg " + who + (typing ? " typing" : "");
@@ -2958,25 +2978,55 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return div;
     }
 
-    function replyTo(text) {
-      const tq = text.trim().toLowerCase();
-      for (const k of knowledge) {
-        if (k.keys.some(function (x) { return tq.includes(x); })) {
-          return I18N.lang === "en" ? k.en : k.reply;
-        }
-      }
-      return fallbackReply();
+    function pushHistory(role, content) {
+      chatHistory.push({ role: role, content: content });
+      while (chatHistory.length > 12) chatHistory.shift();
     }
 
-    function botReply(text) {
+    // 未配置后端时如实说明，绝不用预设文案冒充真实模型回答
+    async function botReply(text) {
+      if (!CHAT_ENDPOINT) {
+        addMsg(t("chat.offline"), "bot");
+        return;
+      }
+      pushHistory("user", text);
       const typing = addMsg("…", "bot", true);
-      setTimeout(() => {
+      chatBusy = true;
+      if (send) send.disabled = true;
+      try {
+        const r = await fetch(CHAT_ENDPOINT + "/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: chatHistory })
+        });
+        let data = null;
+        try { data = await r.json(); } catch (e) {}
         typing.remove();
-        addMsg(replyTo(text), "bot", false, true);   // 知识库回答里也含 SVG 图标
-      }, 550);
+        if (r.ok && data && typeof data.reply === "string") {
+          setChatState("on");
+          pushHistory("assistant", data.reply);
+          addMsg(data.reply, "bot");
+        } else if (r.status === 503) {
+          setChatState("off");
+          addMsg(t("chat.offline"), "bot");
+          if (data && data.message) console.warn("[数字分身]", data.message);
+        } else {
+          addMsg(t("chat.error") + (data && data.message ? "（" + data.message + "）" : ""), "bot");
+          if (data) console.warn("[数字分身]", r.status, data);
+        }
+      } catch (e) {
+        typing.remove();
+        setChatState("unknown");
+        addMsg(t("chat.error"), "bot");
+        console.warn("[数字分身] 请求失败", e);
+      } finally {
+        chatBusy = false;
+        if (send) send.disabled = false;
+      }
     }
 
     function sendUser(text) {
+      if (chatBusy) return;
       if (text.trim() === "") return;
       addMsg(text, "user");
       input.value = "";
@@ -2990,6 +3040,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     suggest.addEventListener("click", (e) => {
       if (e.target.classList.contains("suggest-btn")) sendUser(e.target.dataset.q);
     });
+
+    // 打开页面即探测后端状态（在线 / 未配置 / 离线），失败不打扰访客
+    (function probeChat() {
+      if (!CHAT_ENDPOINT) { setChatState("off"); return; }
+      fetch(CHAT_ENDPOINT + "/api/health")
+        .then(function (r) { return r.json(); })
+        .then(function (d) { setChatState(d && d.configured ? "on" : "off"); })
+        .catch(function () { setChatState("unknown"); });
+    })();
 
     // 欢迎语
     const welcome = addMsg(t("chat.welcome"), "bot", false, true);

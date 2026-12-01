@@ -1489,6 +1489,12 @@
 
     }
 
+    .chat-head .online.off { color: var(--muted); }
+
+    .chat-head .online.off::before { background: var(--muted); }
+
+    .chat-note { margin: 8px 2px 0; font-size: 0.78rem; color: var(--muted); opacity: 0.85; }
+
     .messages {
 
       flex: 1;
